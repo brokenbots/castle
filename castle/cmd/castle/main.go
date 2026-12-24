@@ -94,9 +94,9 @@ func envOrDefaultDuration(key string, fallback time.Duration) time.Duration {
 	return out
 }
 
-func flagWasSet(name string) bool {
+func flagWasSet(fs *flag.FlagSet, name string) bool {
 	set := false
-	flag.Visit(func(f *flag.Flag) {
+	fs.Visit(func(f *flag.Flag) {
 		if f.Name == name {
 			set = true
 		}
@@ -133,6 +133,30 @@ func (a *agentProjectTokens) Set(v string) error {
 func anonReadsFlag(fs *flag.FlagSet) *bool {
 	return fs.Bool("allow-anon-reads", envOrDefaultBool("CASTLE_ALLOW_ANON_READS", false),
 		"allow anonymous read RPCs for legacy unscoped runs (default false; CASTLE_ALLOW_ANON_READS=true for local dev)")
+}
+
+// grpcReflectionFlag registers the reflection-service flag. The TLS-aware
+// default cannot be part of the registered fallback (TLS is only known after
+// Parse), so applyGrpcReflectionDefault resolves the final value: explicit
+// CLI flag > parseable CASTLE_GRPC_REFLECTION env > TLS-aware default (on
+// without TLS, off with TLS). Unparseable env values fall back to the
+// TLS-aware default.
+func grpcReflectionFlag(fs *flag.FlagSet) *bool {
+	return fs.Bool("grpc-reflection", false,
+		"enable gRPC reflection (CLI flag > CASTLE_GRPC_REFLECTION > TLS-aware default: on without TLS, off with TLS)")
+}
+
+func applyGrpcReflectionDefault(fs *flag.FlagSet, reflection *bool, tlsEnabled bool) {
+	if flagWasSet(fs, "grpc-reflection") {
+		return
+	}
+	if v := os.Getenv("CASTLE_GRPC_REFLECTION"); v != "" {
+		if b, err := strconv.ParseBool(v); err == nil {
+			*reflection = b
+			return
+		}
+	}
+	*reflection = !tlsEnabled
 }
 
 func buildInterceptorOpts(bootstrapToken string, allowAnonRegister bool) []auth.InterceptorOption {
@@ -176,8 +200,7 @@ func main() {
 	agentProjectTokensFlag := &agentProjectTokens{}
 	flag.Var(agentProjectTokensFlag, "agent-project-token", "per-project agent credential entry \"<project>:<token>\" (KB-337); repeatable; comma/newline separated; empty token or bare \"<project>\" revokes that project's credential; CASTLE_AGENT_PROJECT_TOKENS carries the same grammar")
 	devAllowAnonRegister := flag.Bool("dev-allow-anon-register", false, "dev mode: allow Register without bootstrap token (unsafe in production)")
-	tlsDefault := *tlsCert != "" || *tlsKey != ""
-	grpcReflection := flag.Bool("grpc-reflection", envOrDefaultBool("CASTLE_GRPC_REFLECTION", !tlsDefault), "enable gRPC reflection")
+	grpcReflection := grpcReflectionFlag(flag.CommandLine)
 	// KB-326 (S3): the anonymous-read default flipped to false — the flip the
 	// pre-split deprecation notice promised. anonReadsFlag owns the
 	// resolution (explicit flag value > CASTLE_ALLOW_ANON_READS env override
@@ -200,13 +223,12 @@ func main() {
 	flag.Parse()
 
 	tlsEnabled := *tlsCert != "" || *tlsKey != ""
-	if !flagWasSet("grpc-reflection") {
-		*grpcReflection = !tlsEnabled
-	}
+	applyGrpcReflectionDefault(flag.CommandLine, grpcReflection, tlsEnabled)
 	// KB-326 (S3): the allow-anon-reads TLS-mode recompute is retired — the
 	// flag decision is CLI > CASTLE_ALLOW_ANON_READS env > false, so the env
 	// override actually works when no CLI flag is passed. The
-	// --grpc-reflection default keeps its TLS-mode recompute.
+	// --grpc-reflection default (CLI > CASTLE_GRPC_REFLECTION env >
+	// TLS-aware default) keeps its TLS-mode resolution after Parse.
 
 	log := slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
 	if *eventBufferCapacity <= 0 {
