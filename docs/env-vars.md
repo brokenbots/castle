@@ -57,14 +57,16 @@ Scope discipline:
 | `CASTLE_STORE` | `sqlite` | storage engine profile: `sqlite` (local/dev) or `pg` (KB-317) |
 | `CASTLE_PG_DSN` | *(empty)* | Postgres DSN for `--store pg` |
 | `CASTLE_TLS_CERT` / `CASTLE_TLS_KEY` / `CASTLE_TLS_CA` / `CASTLE_TLS_CLIENT_CA` | *(empty)* | TLS material; loading a server certificate enables TLS mode |
-| `CASTLE_GRPC_REFLECTION` | `true` without TLS, `false` with TLS | gRPC reflection |
+| `CASTLE_GRPC_REFLECTION` | `true` without TLS, `false` with TLS | gRPC reflection. Precedence: `--grpc-reflection` flag > this variable (unparseable values fall back to the default) > TLS-aware default |
 | `CASTLE_ORCHESTRATOR_TOKEN` | *(empty)* | orchestrator accept token provisioning; empty revokes the identity |
 | `CASTLE_TRIGGER_TOKEN` | *(empty)* | kanboard trigger accept token provisioning; empty revokes the identity |
+| `CASTLE_AGENT_PROJECT_TOKENS` | *(empty)* | per-project agent credentials (KB-337), comma/newline separated entries `<project>:<token>` (`project` or `project:` revokes); same grammar as repeated `--agent-project-token` |
 | `OVERLORD_CASTLE_BOOTSTRAP_TOKEN` | *(empty)* | agent Register bootstrap token; empty disables Register |
 | `CASTLE_CONSOLE_USER` / `CASTLE_CONSOLE_PASSWORD` | *(empty)* | console login provisioning; both must be set (empty revokes console login) |
 | `CASTLE_EVENT_BUFFER_CAPACITY` | hub default | in-memory events retained per run for WatchRun replay |
 | `CASTLE_AGENT_HEARTBEAT_INTERVAL` | `10s` | nominal agent heartbeat cadence; the reaper derives staleness from it |
 | `CASTLE_RUN_REAP_MULTIPLIER` | `6` | reap pending/running runs whose heartbeat is older than this multiple of the heartbeat interval; `0` disables |
 | `CASTLE_CREATED_NEVER_STARTED_WINDOW` | `10m` | reap runs that never started this long after creation; `0` disables |
+| `CASTLE_CREATED_NEVER_STARTED_LANE_GRACE` | `5m` | KB-371: how long after a lane anchor (most recent terminal sibling run or lease expiry) queued work may still wait for the successor dispatch grant |
 | `CASTLE_REFIRE_INTERVAL` | `15s` | refire/classification policy pass cadence; `0` disables |
 | `CASTLE_REFIRE_POLICY_FILE` | *(empty)* | refire policy file upserted at boot (KB-321) |
