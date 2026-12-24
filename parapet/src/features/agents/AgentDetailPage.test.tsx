@@ -62,7 +62,6 @@ function renderPage(criteriaId = 'agent-1') {
     <Provider store={store}>
       <MemoryRouter
         initialEntries={[`/agents/${criteriaId}`]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <Routes>
           <Route path="/agents/:criteriaId" element={<AgentDetailPage />} />

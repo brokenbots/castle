@@ -21,7 +21,7 @@ function renderProjectsPage(initialPath = '/settings/projects') {
   store.dispatch(sessionRecovered());
   const utils = render(
     <Provider store={store}>
-      <MemoryRouter initialEntries={[initialPath]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={[initialPath]}>
         <Routes>
           <Route path="/settings/projects" element={<ProjectListPage />} />
           <Route path="/settings/projects/:projectId" element={<ProjectDetailPage />} />

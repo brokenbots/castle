@@ -5,21 +5,24 @@ on:
     branches: ["**"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   proto:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.work
       - run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
-      - run: go install connectrpc.com/connect/cmd/protoc-gen-connect-go@v1.20.0
-      - uses: actions/setup-node@v4
+      - run: go install connectrpc.com/connect/cmd/protoc-gen-connect-go@v1.21.1
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: parapet/package-lock.json
       - run: npm ci
@@ -33,15 +36,15 @@ jobs:
   go:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.work
       # The pg-backed tests boot the embedded-postgres binary (pinned
       # 18.3.0). Cache the archive so parallel test binaries never race
       # the 15MB Maven download; on a cold cache exactly one fetch warms
       # it before any test binary starts.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: pgbin
         with:
           path: ~/.embedded-postgres-go
@@ -57,10 +60,10 @@ jobs:
       run:
         working-directory: parapet
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: parapet/package-lock.json
       - run: npm ci

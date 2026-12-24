@@ -458,7 +458,7 @@ describe('RunListPage URL param sync', () => {
 
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={[initialEntry]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={[initialEntry]}>
           <RunListPage />
           <Probe />
         </MemoryRouter>

@@ -22,7 +22,6 @@ function renderProjectDetail(projectId: string) {
     <Provider store={store}>
       <MemoryRouter
         initialEntries={[`/settings/projects/${projectId}`]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <Routes>
           <Route path="/settings/projects/:projectId" element={<ProjectDetailPage />} />
@@ -101,8 +100,12 @@ describe('ProjectDetailPage settings editor (etag swap)', () => {
     expect(bodies[0].settings).toEqual({ allow_anonymous_reads: 'true' });
     expect(bodies[0].expectedEtag).toBe('etag-alpha-1');
     expect(await screen.findByTestId('project-settings-saved')).toBeInTheDocument();
-    // The swap chains: the etag chip now describes the doc the UI shows.
-    expect(await screen.findByTestId('project-settings-etag')).toHaveTextContent('etag-alpha-2');
+    // The swap chains: once the invalidating refetch lands, the etag chip
+    // describes the doc the UI shows. waitFor because the chip can paint
+    // the pre-refetch etag for a beat while the refetch is in flight.
+    await waitFor(() =>
+      expect(screen.getByTestId('project-settings-etag')).toHaveTextContent('etag-alpha-2'),
+    );
   });
 
   test('rejects a concurrent swap without clobbering and recovers via reload', async () => {
