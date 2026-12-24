@@ -52,6 +52,47 @@ func TestAnonReadsFlagDefault(t *testing.T) {
 	}
 }
 
+// TestGrpcReflectionDefault pins the --grpc-reflection resolution: the
+// TLS-aware default (on without TLS, off with TLS) applies only when neither
+// the CLI flag nor a parseable CASTLE_GRPC_REFLECTION env value is present,
+// and the CLI flag wins over the env. Unparseable env values fall back to
+// the TLS-aware default. The resolution lives in applyGrpcReflectionDefault
+// (main.go) so the registered fallback does not have to be re-created here;
+// the bug this pins: the pre-Parse TLS-aware default silently clobbered the
+// env whenever no CLI flag was set.
+func TestGrpcReflectionDefault(t *testing.T) {
+	cases := []struct {
+		name string
+		env  string
+		args []string
+		tls  bool
+		want bool
+	}{
+		{name: "default is on without TLS", env: "", args: nil, tls: false, want: true},
+		{name: "default is off with TLS", env: "", args: nil, tls: true, want: false},
+		{name: "env enables over TLS default", env: "true", args: nil, tls: true, want: true},
+		{name: "env disables over TLS default", env: "false", args: nil, tls: false, want: false},
+		{name: "env parses 1", env: "1", args: nil, tls: false, want: true},
+		{name: "unparseable env falls back to TLS default", env: "yes-please", args: nil, tls: false, want: true},
+		{name: "explicit flag wins over env enable", env: "true", args: []string{"--grpc-reflection=false"}, tls: false, want: false},
+		{name: "explicit flag wins over TLS default", env: "", args: []string{"--grpc-reflection=true"}, tls: true, want: true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("CASTLE_GRPC_REFLECTION", tc.env)
+			fs := flag.NewFlagSet(t.Name(), flag.ContinueOnError)
+			reflection := grpcReflectionFlag(fs)
+			if err := fs.Parse(tc.args); err != nil {
+				t.Fatalf("parse %v: %v", tc.args, err)
+			}
+			applyGrpcReflectionDefault(fs, reflection, tc.tls)
+			if *reflection != tc.want {
+				t.Fatalf("grpc reflection = %v, want %v (env=%q args=%v tls=%v)", *reflection, tc.want, tc.env, tc.args, tc.tls)
+			}
+		})
+	}
+}
+
 // TestReapStaleRunsOnce pins the main.go reaper wiring (CRI-142): the
 // staleness passed by the ticker must be subtracted from now (not added), and
 // a reaped pass stamps exactly the stale agent's active runs.

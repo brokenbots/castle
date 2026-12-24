@@ -12,14 +12,14 @@ This repository contains:
 
 Castle and Parapet were extracted with their relevant history from the unpublished Overlord prototype. Executor, adapter, and workflow-engine code has been removed because Criteria replaces Overseer.
 
-The retained `overlord.v1` protobuf and `shared/sdk/overseer` packages are temporary migration scaffolding. The Criteria-on-Castle project will replace them with the immutable `github.com/brokenbots/criteria/sdk` contract, currently pinned conceptually to Criteria commit `8ef3c05514ede491a48a1e7a9715acf29d11c43b` (`v0.0.0-20260831005623-8ef3c05514ed`). They are not a compatibility commitment.
+The migration to the immutable `github.com/brokenbots/criteria/sdk` wire contract is complete: Castle serves the `criteria.v1` services from that SDK, and its console surfaces (`castle.v1`) live in `proto/castle/v1`. The temporary `overlord.v1` schema and `shared/sdk/overseer` adapter package have been removed. The SDK is currently pinned conceptually to Criteria commit `82a0a7c56cdc` (`v0.0.0-20261223224243-82a0a7c56cdc`).
 
 ## Development
 
 Requirements:
 
-- Go 1.26+
-- Node.js 20+
+- Go 1.27+
+- Node.js 22+
 - Buf
 - Docker for container validation
 

@@ -22,10 +22,6 @@ This repository owns the Castle control-plane server and the Parapet web UI. Cri
 - Do not hand-edit generated files under `castle/gen` or `parapet/packages/run-viewer/src/gen`.
 - Keep Castle compatible with a single-replica SQLite deployment until an external-store project explicitly changes that constraint.
 
-## Migration Baseline
-
-The extracted `overlord.v1` schema and `shared/sdk/overseer` package are temporary scaffolding. Replace them through reviewed Criteria compatibility work; do not extend them as a public API.
-
 ## Castle-Owns (KB-102)
 
 Castle's wire surface is 100% `github.com/brokenbots/criteria/sdk` upstream;

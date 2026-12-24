@@ -152,6 +152,8 @@ func newPayloadForType(typ string) (proto.Message, error) {
 		return &pb.RunResumed{}, nil
 	case "step.outcome_invalid":
 		return &pb.StepOutcomeInvalid{}, nil
+	case "audit.loss":
+		return &pb.AuditLoss{}, nil
 	default:
 		return nil, fmt.Errorf("unknown event type %q", typ)
 	}
@@ -227,6 +229,8 @@ func payloadMessage(env *criteria.Envelope) proto.Message {
 		return p.RunResumed
 	case *pb.Envelope_StepOutcomeInvalid:
 		return p.StepOutcomeInvalid
+	case *pb.Envelope_AuditLoss:
+		return p.AuditLoss
 	default:
 		return nil
 	}
@@ -302,6 +306,8 @@ func setPayload(env *criteria.Envelope, msg proto.Message) {
 		env.Payload = &pb.Envelope_RunResumed{RunResumed: p}
 	case *pb.StepOutcomeInvalid:
 		env.Payload = &pb.Envelope_StepOutcomeInvalid{StepOutcomeInvalid: p}
+	case *pb.AuditLoss:
+		env.Payload = &pb.Envelope_AuditLoss{AuditLoss: p}
 	}
 }
 

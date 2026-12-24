@@ -357,12 +357,14 @@ message RunOutputs {
   }
   repeated Output outputs = 1;  // outputs in declaration order; permanent
 
-  // Note: output values are currently stringified on the wire (via cty/json marshaling) to preserve
-  // human readability and avoid complexity at Phase 3 ship. Typed consumers must JSON-parse the
-  // value string to recover the original type structure. A future SDK upgrade may add a sibling
-  // google.protobuf.Value typed_value field if programmatic typed consumption becomes a requirement
-  // (e.g. W13 sub-workflow callers needing native type access). Until then, assume consumers will
-  // JSON-parse value and understand it may be string/number/bool/null/array/object.
+  // The upstream wire contract permanently carries a sibling
+  // google.protobuf.Value typed_value = 4 on RunOutputs.Output, published in
+  // criteria/sdk@v0.0.0-20261223224243-82a0a7c56cdc (the module pin
+  // castle/go.mod consumes). This local mirror is documentary and does not add
+  // the field; Castle and Parapet deliberately do not consume typed_value yet.
+  // Output values remain stringified on the wire (via cty/json marshaling), and
+  // consumers continue to JSON-parse the value string — it may be
+  // string/number/bool/null/array/object — until a typed-output follow-up lands.
 }
 
 // RunMetadata — external orchestration metadata for a run (CRI-131). Emitted

@@ -691,6 +691,7 @@ func sqlitePopulateMessage(m protoreflect.Message, depth int) {
 			if fd.Kind() == protoreflect.MessageKind || fd.Kind() == protoreflect.GroupKind {
 				sub := sqliteNewMessage(fd.Message())
 				sqlitePopulateMessage(sub, depth+1)
+				sqlitePopulateValue(sub)
 				ls.Append(protoreflect.ValueOfMessage(sub))
 			} else {
 				ls.Append(sqliteDeterministicScalar(fd))
@@ -698,9 +699,24 @@ func sqlitePopulateMessage(m protoreflect.Message, depth int) {
 		case fd.Kind() == protoreflect.MessageKind || fd.Kind() == protoreflect.GroupKind:
 			sub := m.Mutable(fd).Message()
 			sqlitePopulateMessage(sub, depth+1)
+			sqlitePopulateValue(sub)
 		default:
 			m.Set(fd, sqliteDeterministicScalar(fd))
 		}
+	}
+}
+
+// sqlitePopulateValue fills in an empty google.protobuf.Value: the
+// well-known skip leaves Value's kind oneof unset, which
+// protojson.Marshal rejects, and criteria's RunOutputs.Output.typed_value
+// carries Value payloads (criteria sdk `82a0a7c56cdc`). Deterministic
+// string kind, matching sqliteDeterministicScalar for StringKind.
+func sqlitePopulateValue(m protoreflect.Message) {
+	if m.Descriptor().FullName() != "google.protobuf.Value" {
+		return
+	}
+	if fd := m.Descriptor().Fields().ByName("string_value"); fd != nil {
+		m.Set(fd, protoreflect.ValueOfString("x"))
 	}
 }
 
@@ -715,10 +731,13 @@ func sqliteNewMessage(desc protoreflect.MessageDescriptor) protoreflect.Message 
 func sqliteDeterministicValue(fd protoreflect.FieldDescriptor, depth int) protoreflect.Value {
 	if fd.Kind() == protoreflect.MessageKind || fd.Kind() == protoreflect.GroupKind {
 		if sqliteIsWellKnown(fd.Message().FullName()) {
-			return protoreflect.ValueOfMessage(sqliteNewMessage(fd.Message()))
+			sub := sqliteNewMessage(fd.Message())
+			sqlitePopulateValue(sub)
+			return protoreflect.ValueOfMessage(sub)
 		}
 		sub := sqliteNewMessage(fd.Message())
 		sqlitePopulateMessage(sub, depth+1)
+		sqlitePopulateValue(sub)
 		return protoreflect.ValueOfMessage(sub)
 	}
 	return sqliteDeterministicScalar(fd)

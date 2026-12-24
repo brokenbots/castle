@@ -95,7 +95,6 @@ async function renderConsole(projectId: string) {
     <Provider store={store}>
       <MemoryRouter
         initialEntries={[`/settings/projects/${projectId}`]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <Routes>
           <Route path="/settings/projects/:projectId" element={<ProjectDetailPage />} />

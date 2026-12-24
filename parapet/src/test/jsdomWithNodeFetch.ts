@@ -1,4 +1,6 @@
-import { builtinEnvironments } from 'vitest/environments';
+// Vitest 4.1 moved runtime helpers out of `vitest/environments` (now a
+// deprecated re-export of `vitest/runtime`).
+import { builtinEnvironments } from 'vitest/runtime';
 
 // jsdom's Request/Response/AbortController classes are incompatible with
 // msw/node's interceptor chain: connect-web constructs controllers with the
@@ -59,7 +61,10 @@ interface EnvSetupOptions {
 
 export default {
   name: 'jsdom-with-node-fetch',
-  transformMode: base.transformMode,
+  // Vitest 4 dropped `transformMode` on environment objects: the module
+  // runner derives its Vite environment key from `viteEnvironment`
+  // (falling back to `name`, which is not a valid Vite environment).
+  viteEnvironment: 'client',
   async setup(global: EnvGlobal, options: EnvSetupOptions) {
     // Snapshot Node's classes before jsdom's populateGlobal swaps them.
     const nodeGlobals: Record<string, unknown> = {};

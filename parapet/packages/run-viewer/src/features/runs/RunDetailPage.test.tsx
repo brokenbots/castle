@@ -184,7 +184,7 @@ describe('RunDetailPage', () => {
     try {
       render(
         <Provider store={store}>
-          <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <MemoryRouter initialEntries={['/runs/run-1']}>
             <Routes>
               <Route path="/runs/:id" element={<RunDetailPage />} />
             </Routes>
@@ -215,7 +215,7 @@ describe('RunDetailPage', () => {
     try {
       render(
         <Provider store={store}>
-          <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <MemoryRouter initialEntries={['/runs/run-1']}>
             <Routes>
               <Route path="/runs/:id" element={<RunDetailPage />} />
             </Routes>
@@ -238,7 +238,7 @@ describe('RunDetailPage', () => {
   test('renders workflow source and graph', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -269,7 +269,7 @@ describe('RunDetailPage', () => {
 
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -301,7 +301,7 @@ describe('RunDetailPage', () => {
 
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -382,7 +382,6 @@ describe('RunDetailPage', () => {
       <Provider store={store}>
         <MemoryRouter
           initialEntries={['/runs/run-1']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
@@ -464,7 +463,6 @@ describe('RunDetailPage', () => {
       <Provider store={store}>
         <MemoryRouter
           initialEntries={['/runs/run-1']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
@@ -534,7 +532,6 @@ describe('RunDetailPage', () => {
       <Provider store={store}>
         <MemoryRouter
           initialEntries={['/runs/run-1']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
@@ -604,7 +601,6 @@ describe('RunDetailPage', () => {
       <Provider store={store}>
         <MemoryRouter
           initialEntries={['/runs/run-1']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
@@ -654,7 +650,6 @@ describe('RunDetailPage', () => {
       <Provider store={store}>
         <MemoryRouter
           initialEntries={['/runs/run-1']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
@@ -687,7 +682,7 @@ describe('RunDetailPage', () => {
     try {
       render(
         <Provider store={store}>
-          <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <MemoryRouter initialEntries={['/runs/run-1']}>
             <Routes>
               <Route path="/runs/:id" element={<RunDetailPage />} />
             </Routes>
@@ -719,7 +714,7 @@ describe('RunDetailPage', () => {
     try {
       render(
         <Provider store={store}>
-          <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <MemoryRouter initialEntries={['/runs/run-1']}>
             <Routes>
               <Route path="/runs/:id" element={<RunDetailPage />} />
             </Routes>
@@ -738,7 +733,7 @@ describe('RunDetailPage', () => {
   test('highlights the active step from the event stream and dims unvisited nodes', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -791,7 +786,7 @@ describe('RunDetailPage', () => {
   test('clicking a node filters the log to that step and the filter can clear', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -859,7 +854,7 @@ describe('RunDetailPage', () => {
   test('clicking a node highlights its exact declaration in the workflow source', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -903,7 +898,7 @@ describe('RunDetailPage', () => {
   test('renders the Inspection section from the InspectRun response', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -927,7 +922,7 @@ describe('RunDetailPage', () => {
   test('shows the gathered scope & controls panel inside the page layout', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -954,7 +949,7 @@ describe('RunDetailPage', () => {
   test('collapses the scope & controls panel and restores its content on expand', async () => {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -983,7 +978,7 @@ describe('RunDetailPage navigation chrome', () => {
   function renderDetail() {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -1028,7 +1023,7 @@ describe('RunDetailPage stream status', () => {
   async function renderDetail() {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -1149,7 +1144,7 @@ describe('RunDetailPage getRun error handling', () => {
   function renderDetail() {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -1200,7 +1195,7 @@ describe('RunDetailPage panel fullscreen', () => {
   function renderDetail() {
     render(
       <Provider store={store}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
           </Routes>
@@ -1978,7 +1973,7 @@ describe('RunDetailPage capabilities', () => {
   function renderDetail(capabilities?: RunCapabilities) {
     render(
       <Provider store={createRunViewerStore()}>
-        <MemoryRouter initialEntries={['/runs/run-1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={['/runs/run-1']}>
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage capabilities={capabilities} />} />
           </Routes>
@@ -2176,7 +2171,6 @@ describe('RunDetailPage dispatch-lane root graph (KB-357)', () => {
       <Provider store={localStore}>
         <MemoryRouter
           initialEntries={['/runs/run-1']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/runs/:id" element={<RunDetailPage />} />
